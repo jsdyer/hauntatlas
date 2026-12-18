@@ -1,0 +1,460 @@
+{
+  "reviewed": "2026-12-18",
+  "start": "garry",
+  "stories": [
+    {
+      "id": "garry",
+      "code": "MB",
+      "province": "Manitoba",
+      "place": "Lower Fort Garry",
+      "town": "Near Selkirk",
+      "title": "The three-step ghost",
+      "theme": "Footsteps",
+      "marker": [
+        403,
+        661,
+        440,
+        541
+      ],
+      "legend": "Staff hear a visitor coming. First gravel, then a step, then the floor of the blacksmith’s bedroom. They go to welcome the newcomer. The path and the Men’s House are empty.",
+      "storySource": [
+        "Parks Canada · Three-step Ghost, 2023",
+        "https://parks.canada.ca/lhn-nhs/mb/fortgarry/culture/blog/effrayante-spooky"
+      ],
+      "history": [
+        [
+          "1852",
+          "The main building of the Men’s House dates to this year. Labourers and tradesmen working for the Hudson’s Bay Company lived here."
+        ],
+        [
+          "1971",
+          "A reproduction blacksmith shop went up elsewhere at the fort. The original shop was destroyed in 1877."
+        ]
+      ],
+      "recordSource": [
+        "Parks Canada · Tour stops 6 and 13",
+        "https://parks.canada.ca/lhn-nhs/mb/fortgarry/activ/interpretation/autoguide-selfguided"
+      ],
+      "question": "Do the footsteps lead to the blacksmith shop?",
+      "answer": "The story ends at the Men’s House. Stop 13 is the residence, while stop 6 is a workshop. Mixing up the two would put the sound in the wrong building. The guide cannot identify what made it.",
+      "related": "niagara",
+      "prompt": "Compare another fort where the age of a building matters.",
+      "aliases": [
+        "three step ghost",
+        "Manitoba fort"
+      ]
+    },
+    {
+      "id": "banff",
+      "code": "AB",
+      "province": "Alberta",
+      "place": "Banff Springs Hotel",
+      "town": "Banff",
+      "title": "The bride on the stairs",
+      "theme": "Brides",
+      "marker": [
+        188,
+        590,
+        188,
+        430
+      ],
+      "legend": "A bride in white falls on the hotel stairs before her wedding in the late 1920s. Later tellings have her gliding across the ballroom. Even the hotel’s version offers two explanations for the fall.",
+      "storySource": [
+        "Fairmont · Ghost stories",
+        "https://www.fairmont.com/en/hotels/banff/fairmont-banff-springs/ghost-stories.html"
+      ],
+      "history": [
+        [
+          "1888",
+          "Fairmont dates the hotel plans commissioned by railway executive William Van Horne to this year."
+        ],
+        [
+          "1926–28",
+          "A fire destroyed the wooden hotel. The rebuilt hotel took its present form in 1928."
+        ]
+      ],
+      "recordSource": [
+        "Fairmont · Hotel history",
+        "https://www.fairmont.com/en/hotels/banff/fairmont-banff-springs/story.html"
+      ],
+      "question": "Does the hotel have a record of the accident?",
+      "answer": "Fairmont says it can find no written confirmation of a bride being injured or dying there then. A rebuilding date can help test the setting. It cannot establish the accident.",
+      "related": "montmorency",
+      "prompt": "Follow a second story of a bride in white, this time at a waterfall.",
+      "aliases": [
+        "ghost bride",
+        "Fairmont"
+      ]
+    },
+    {
+      "id": "victoria",
+      "code": "BC",
+      "province": "British Columbia",
+      "place": "Parliament Buildings",
+      "town": "Victoria",
+      "title": "The returning architect",
+      "theme": "Apparitions",
+      "marker": [
+        78,
+        598,
+        78,
+        714
+      ],
+      "legend": "In a Victoria telling, the architect Francis Rattenbury returns to the legislature on the Inner Harbour looking for the recognition he wanted in life.",
+      "storySource": [
+        "Destination Greater Victoria · Parliament Buildings",
+        "https://www.tourismvictoria.com/blog/top-10-haunted-places-victoria"
+      ],
+      "history": [
+        [
+          "1897",
+          "Construction of the new Parliament Buildings finished late in the year."
+        ],
+        [
+          "10 Feb 1898",
+          "The legislature formally opened. Rattenbury was away in England, raising money for a steamboat venture."
+        ]
+      ],
+      "recordSource": [
+        "Legislative Assembly of B.C. · Opening day",
+        "https://www.leg.bc.ca/index.php/learn/discover-your-legislature/1897-new-parliament-buildings-completed"
+      ],
+      "question": "Was the architect at the opening?",
+      "answer": "The Assembly specifically records his absence. That gives the story an intriguing detail about recognition, but tells us nothing about his motive or a later apparition.",
+      "related": "dawson",
+      "prompt": "Compare another gold rush era building and its alleged visitor.",
+      "aliases": []
+    },
+    {
+      "id": "dawson",
+      "code": "YT",
+      "province": "Yukon",
+      "place": "Palace Grand Theatre",
+      "town": "Dawson City",
+      "title": "The late-night performer",
+      "theme": "Apparitions",
+      "marker": [
+        113,
+        262,
+        112,
+        150
+      ],
+      "legend": "Travel Yukon invites listeners to imagine an unexpected addition to the Palace Grand’s cast. Its late-night performer comes from beyond the grave.",
+      "storySource": [
+        "Travel Yukon · Ghosts of the Klondike",
+        "https://www.travelyukon.com/en/get-inspired/ghosts-klondike"
+      ],
+      "history": [
+        [
+          "July 1899",
+          "Showman Arizona Charlie Meadows opened the Palace Grand during the Klondike gold rush."
+        ],
+        [
+          "Later reconstruction",
+          "The Dawson management plan lists today’s theatre as a reproduction."
+        ]
+      ],
+      "recordSource": [
+        "Parks Canada · Palace Grand Theatre",
+        "https://parks.canada.ca/lhn-nhs/yt/klondike/activ/dawson"
+      ],
+      "extra": [
+        "Parks Canada · Buildings table, PDF p. 12",
+        "https://parks.canada.ca/-/media/lhn-nhs/yt/klondike/dawson/dawson_management_plan-en.pdf?hash=7B0A8A8A1E4241CC40D91C3B926641BE1DA74116&la=en&modified=20100802195656#page=12"
+      ],
+      "question": "Would a performer from 1899 recognize the stage?",
+      "answer": "Possibly the arrangement. The management plan distinguishes the reproduced building from the original. A theatre can preserve the feel of a place without keeping its original boards.",
+      "related": "victoria",
+      "prompt": "Compare another landmark connected to the Klondike.",
+      "aliases": []
+    },
+    {
+      "id": "st-louis",
+      "code": "SK",
+      "province": "Saskatchewan",
+      "place": "St. Louis ghost train",
+      "town": "St. Louis",
+      "title": "A light without rails",
+      "theme": "Lights",
+      "marker": [
+        305,
+        592,
+        311,
+        466
+      ],
+      "legend": "A light moves along the old railway line. A legend links the glow to a conductor who died on the tracks.",
+      "storySource": [
+        "Canada Post · Haunted Canada, 2014, PDF p. 4",
+        "https://www.canadapost-postescanada.ca/cpo/mc/assets/pdf/personal/collect/detailsvolxxiiino5_en.pdf#page=4"
+      ],
+      "history": [
+        [
+          "2014",
+          "A Canadian stamp featuring the ghost train shows the tale had reached a national audience by this year."
+        ],
+        [
+          "2018",
+          "Global News interviewed residents who described lights after the tracks were removed. Its report discusses headlights on a nearby road."
+        ]
+      ],
+      "recordSource": [
+        "Global News · St. Louis interviews",
+        "https://globalnews.ca/news/4617542/st-louis-ghost-train/"
+      ],
+      "question": "Does the stamp document a sighting?",
+      "answer": "It documents the circulation of a story. The interviews record what people reported seeing. Neither measures the source of the light. The former rail corridor is private land. This pin marks the village.",
+      "related": "halifax",
+      "prompt": "Compare a light caught on video in Halifax.",
+      "aliases": [
+        "Saint Louis",
+        "Saskatchewan ghost train"
+      ]
+    },
+    {
+      "id": "niagara",
+      "code": "ON",
+      "province": "Ontario",
+      "place": "Fort George",
+      "town": "Niagara-on-the-Lake",
+      "title": "The Watcher",
+      "theme": "Apparitions",
+      "marker": [
+        647,
+        778,
+        525,
+        748
+      ],
+      "legend": "A local account contrasts a friendly child called Sarahann with a more unsettling presence known only as the Watcher. Both appear in stories told about the fort.",
+      "storySource": [
+        "Niagara Now · Ghost tours, 2022",
+        "https://niagaranow.com/story/spooky-fort-george-ghost-tours-return-sunday"
+      ],
+      "history": [
+        [
+          "1796–99",
+          "The British built the fort to guard the mouth of the Niagara River."
+        ],
+        [
+          "May 1813",
+          "American artillery destroyed all but the powder magazine during the bombardment."
+        ]
+      ],
+      "recordSource": [
+        "Parks Canada · Fort George, PDF pp. 5–6",
+        "https://parks.canada.ca/lhn-nhs/on/fortgeorge/visit/-/media/b0eb3443d2304faab91ed3dd58f2d818.ashx#page=5"
+      ],
+      "question": "Which original building survived the attack?",
+      "answer": "The powder magazine. To test a story about any other building, first ask whether it describes the earlier structure, its replacement or the ground beneath it.",
+      "related": "garry",
+      "prompt": "Follow a sound from another fort to a particular room.",
+      "aliases": []
+    },
+    {
+      "id": "montmorency",
+      "code": "QC",
+      "province": "Quebec",
+      "place": "Montmorency Falls",
+      "town": "Québec City",
+      "title": "La Dame blanche",
+      "theme": "Brides",
+      "marker": [
+        734,
+        680,
+        626,
+        585
+      ],
+      "legend": "After losing Louis in battle, Mathilde is said to appear in white by the falls under a full moon. In one version her bridal veil becomes the smaller cascade beside the main falls.",
+      "storySource": [
+        "Ville de Québec · La Dame blanche (French)",
+        "https://www.ville.quebec.qc.ca/citoyens/patrimoine/quartiers/montmorency/interet/chute-de-la-dame-blanche.aspx"
+      ],
+      "history": [
+        [
+          "31 July 1759",
+          "British troops landed near Montmorency Falls during the siege of Québec."
+        ],
+        [
+          "The smaller falls",
+          "The city describes groundwater emerging at the cliff top and running down the rock in a thin veil."
+        ]
+      ],
+      "recordSource": [
+        "Canadian Military Heritage, vol. II · PDF p. 34 (32 MB)",
+        "https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/general/book-1995-military-heritage-2-en.pdf#page=34"
+      ],
+      "question": "What does the military history confirm?",
+      "answer": "It places an attack near the falls on the date used in the story. The city tells the love story as a legend. The military account does not identify the couple.",
+      "related": "banff",
+      "prompt": "Compare a second bride in white on a hotel staircase.",
+      "aliases": [
+        "White Lady",
+        "ghost bride"
+      ]
+    },
+    {
+      "id": "chaleur",
+      "code": "NB",
+      "province": "New Brunswick",
+      "place": "Chaleur Bay",
+      "town": "Bathurst",
+      "title": "Fire before a storm",
+      "theme": "Phantom ships",
+      "marker": [
+        797,
+        640,
+        731,
+        460
+      ],
+      "legend": "Some tellings from the bay describe a ball of fire offshore before a storm. In others the glow resolves into the shape of a burning vessel.",
+      "storySource": [
+        "1000 Towns of Canada · Phantom Ship of Chaleur Bay",
+        "https://1000towns.ca/phantom-ship-of-chaleur-bay/"
+      ],
+      "history": [
+        [
+          "18 May 1760",
+          "A French flotilla sheltered near the head of Chaleur Bay and anchored in the Restigouche estuary."
+        ],
+        [
+          "22 June 1760",
+          "The flotilla was blocked in at the head of the bay."
+        ]
+      ],
+      "recordSource": [
+        "Parks Canada · Battle of the Restigouche",
+        "https://parks.canada.ca/lhn-nhs/qc/ristigouche/culture/histoire-history/bataille-battle"
+      ],
+      "question": "Can the ships in this naval record be tied to the legend?",
+      "answer": "The dates belong to naval movements in the same bay. The account does not link any of those vessels to a fiery apparition. A shared location alone cannot identify a ship.",
+      "related": "west-point",
+      "prompt": "Compare another fiery vessel in a different body of water.",
+      "aliases": [
+        "ghost ship",
+        "Bay of Chaleur"
+      ]
+    },
+    {
+      "id": "west-point",
+      "code": "PE",
+      "province": "Prince Edward Island",
+      "place": "West Point Lighthouse",
+      "town": "West Point",
+      "title": "White sails on fire",
+      "theme": "Phantom ships",
+      "marker": [
+        820,
+        652,
+        857,
+        360
+      ],
+      "legend": "Sailors see a ship with white sails ablaze off the coast. The lighthouse museum preserves this version of a tale passed between generations of islanders.",
+      "storySource": [
+        "West Point Lighthouse Museum · The Flaming Vessel",
+        "https://www.westpointlighthouse.ca/folklore-legends"
+      ],
+      "history": [
+        [
+          "1875",
+          "The West Point Lighthouse was built at the western entrance to Northumberland Strait."
+        ],
+        [
+          "1984",
+          "The lighthouse took on a new role as a museum and inn."
+        ]
+      ],
+      "recordSource": [
+        "Tourism PEI · Lighthouse history",
+        "https://www.tourismpei.com/attractions/west-point-lighthouse-museum"
+      ],
+      "question": "Is 1875 the date of the sighting?",
+      "answer": "It dates the lighthouse. The museum’s account gives no date or vessel name for the encounter. A keeper’s log or a newspaper report would be a useful next lead.",
+      "related": "chaleur",
+      "prompt": "Compare the lights reported farther north in Chaleur Bay.",
+      "aliases": [
+        "ghost ship",
+        "PEI"
+      ]
+    },
+    {
+      "id": "halifax",
+      "code": "NS",
+      "province": "Nova Scotia",
+      "place": "Halifax Citadel",
+      "town": "Halifax",
+      "title": "The arc of light",
+      "theme": "Lights",
+      "marker": [
+        847,
+        683,
+        919,
+        743
+      ],
+      "legend": "In 2012 an investigator described a glow sweeping from the ceiling across a room at Citadel Hill. Her team interpreted a video of the light as evidence of a presence.",
+      "storySource": [
+        "Global News · Citadel Hill interview, 2012",
+        "https://globalnews.ca/news/303594/halifax-the-place-to-be-for-a-haunting-all-hallows-eve/"
+      ],
+      "history": [
+        [
+          "August 1828",
+          "Construction started on the fourth fort atop Citadel Hill. The plan allowed six years."
+        ],
+        [
+          "1856",
+          "Builders finished the stone fort after design delays. The fort never saw battle."
+        ]
+      ],
+      "recordSource": [
+        "Parks Canada · The Four Citadels",
+        "https://parks.canada.ca/lhn-nhs/ns/halifax/culture/histoire-history/citadelles-4-citadels"
+      ],
+      "question": "Was this the first fort on the hill?",
+      "answer": "No. Parks Canada numbers the stone fort fourth. Its construction record helps place the story in time. The interview describes an interpretation of a recording, without establishing what made the light.",
+      "related": "st-louis",
+      "prompt": "Compare a light seen along an old railway.",
+      "aliases": []
+    },
+    {
+      "id": "signal-hill",
+      "code": "NL",
+      "province": "Newfoundland and Labrador",
+      "place": "Signal Hill",
+      "town": "St. John’s",
+      "title": "A guide in the fog",
+      "theme": "Apparitions",
+      "marker": [
+        934,
+        565,
+        925,
+        480
+      ],
+      "legend": "In Edward Saunig’s magazine story, a soldier climbs Signal Hill in thick fog in March 1944. A ghost introduces him to three pirates with remarkably familiar faces.",
+      "storySource": [
+        "Atlantic Guardian · April 1950, PDF pp. 64–65 and 72",
+        "https://dai.mun.ca/pdfs/guardian/AG_V07N04.pdf#page=64"
+      ],
+      "history": [
+        [
+          "1897–1900",
+          "Cabot Tower was built as a commemorative landmark on the hill."
+        ],
+        [
+          "1951",
+          "The hill gained national historic site status for its military and communications history."
+        ]
+      ],
+      "recordSource": [
+        "Parks Canada · Signal Hill history",
+        "https://parks.canada.ca/lhn-nhs/nl/signalhill/culture/histoire-history"
+      ],
+      "question": "Why does the final page change the reading?",
+      "answer": "On printed page 70 the soldier comes to after a fall, surrounded by his comrades. The magazine preserves a crafted tale with a twist. The military setting alone cannot turn it into a service report.",
+      "related": "niagara",
+      "prompt": "Meet another figure from a military site.",
+      "aliases": [
+        "Newfoundland ghost",
+        "Atlantic Guardian"
+      ]
+    }
+  ]
+}

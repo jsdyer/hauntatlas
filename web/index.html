@@ -1,40 +1,83 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <meta name="referrer" content="no-referrer">
+  <title>Canadian ghost stories and their history | Haunt Atlas · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./lantern.svg" type="image/svg+xml">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; method</a></header>
+<main id="main">
+  <div class="mast">
     <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
+    <p>Pick a Canadian ghost story. See where the historical record ends and the legend begins.</p>
     {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  </div>
+  <p id="loading" role="status">Opening the atlas…</p>
+  <noscript><style>#loading{display:none}</style><p>The interactive map needs JavaScript. Browse the story and history links below.</p></noscript>
+  <div id="explorer" hidden>
+    <section aria-label="Find a story" id="browse">
+      <form id="filters" role="search">
+        <label>Find a story<input type="search" id="search" maxlength="100" placeholder="Town, province or tale" autocomplete="off"></label>
+        <label>Theme<select id="theme"><option value="">All themes</option></select></label>
+        <button type="submit">Open</button>
+      </form>
+      <div class="bar"><p id="count" role="status"></p><button id="reset">Show all</button></div>
+      <div id="map" role="group" aria-label="Canadian stories. Choose a region or use the list below.">
+        <svg viewBox="0 0 1000 840" aria-hidden="true" id="lines"></svg>
+        <div id="pins"></div>
+        <span class="cartouche" aria-hidden="true">CANADA<br>✧</span>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+      <div class="key"><span id="key-current">Selected</span><span>Approximate area</span></div>
+      <label for="locations">Open a story by place</label>
+      <select id="locations"></select>
+      <a id="jump" href="#case">Read the story ↓</a>
     </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+    <article id="case" tabindex="-1" aria-labelledby="title">
+      <div class="bar"><span class="eyebrow" id="number"></span><div class="step"><button id="prev" aria-label="Previous story">←</button><button id="next" aria-label="Next story">→</button></div></div>
+      <h2 id="title"></h2>
+      <p id="place"></p>
+      <h3>The telling</h3>
+      <p id="legend"></p>
+      <a id="story-source" class="ref"></a>
+      <h3>The record</h3>
+      <dl id="record"></dl>
+      <a id="record-source" class="ref"></a>
+      <a id="extra" class="ref" hidden></a>
+      <section class="challenge" aria-labelledby="question">
+        <h4 id="question"></h4>
+        <button id="reveal" aria-expanded="false" aria-controls="answer">Check the evidence</button>
+        <p id="answer" hidden></p>
+      </section>
+      <p class="print-credit">Haunt Atlas · By Jeffrey Dyer · Sources reviewed {{REVIEW_DATE}}</p>
+      <div class="bar links"><a id="permalink">Copy story link</a><button id="print">Print story</button><a href="#browse">Back to map ↑</a></div>
+      <p id="copied" role="status"></p>
+    </article>
+    <section id="pair" aria-labelledby="pair-title">
+      <div><h2 id="pair-title">Compare two stories</h2><p id="prompt"></p></div>
+      <div><label for="second">Second story · all regions</label><select id="second"></select></div>
+      <button id="compare" aria-expanded="false" aria-controls="comparison">Compare</button>
+      <div id="comparison" hidden></div>
+      <a href="#pair" id="pairlink" hidden>Link to this pair</a>
+    </section>
+  </div>
+  <section id="sources">
+    <div class="bar"><h2>Reading the sources</h2><span>Reviewed {{REVIEW_DATE}}</span></div>
+    <p>The atlas pairs each retelling with dated evidence about the setting or the story’s circulation. A building record can date a room. A printed story can date a telling. Neither establishes a haunting. This is a curated selection, with some accounts of death and loss.</p>
+    <p>Dots show approximate areas on a generalized <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/">Natural Earth</a> map. Labels are offset for clarity. This is a reading guide. Respect private property and site rules.</p>
+    <details><summary>All stories and source links</summary>{{INDEX}}</details>
+    <p>Search and comparison stay in this tab. The story link includes only the selected story ID. Source links open the publisher’s site and some lead to large PDFs.</p>
+    <p>Keep exploring with <a href="https://coolcode.ca/unexplainedfiles/">Unexplained Files</a> and <a href="https://coolcode.ca/explainthelight/">Explain the Light</a>.</p>
+  </section>
+  <!-- common-use-links -->
+</main>
+<footer>By Jeffrey Dyer <a href="{{SOURCE_URL}}">Code &amp; guide ↗</a> {{ISSUE_LINK}}</footer>
 </body>
 </html>

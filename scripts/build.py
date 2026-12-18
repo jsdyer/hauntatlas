@@ -93,7 +93,40 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, category="EducationalApplication")
+
+
+def atlas_page(page, atlas):
+    """Render the source directory even for readers with JavaScript disabled."""
+    from datetime import date
+    day = date.fromisoformat(atlas["reviewed"])
+    stories = atlas["stories"]
+    ids = {s["id"] for s in stories}
+    if len(ids) < 2 or len(ids) != len(stories) or atlas["start"] not in ids:
+        raise ValueError("Duplicate or missing story")
+    entries = []
+    for s in stories:
+        if not SLUG.fullmatch(s["id"]) or s["related"] not in ids - {s["id"]}:
+            raise ValueError("Invalid story ID or pairing")
+        if not all(isinstance(s[key], str) and s[key].strip() for key in
+                   ("province", "code", "place", "town", "title", "theme", "legend", "question", "answer", "prompt")):
+            raise ValueError("Missing story detail")
+        if len(s["marker"]) != 4 or any(not 0 < v < lim for v, lim in zip(s["marker"], (1000,840,1000,840))):
+            raise ValueError("Marker outside Canada frame")
+        if not s["history"] or not all(len(event)==2 and all(event) for event in s["history"]):
+            raise ValueError("Missing historical evidence")
+        links = []
+        for key in ("storySource", "recordSource", "extra"):
+            if key == "extra" and key not in s:
+                continue
+            label, url = s[key]
+            part = urlsplit(url)
+            if not label or part.scheme != "https" or not part.hostname or part.username is not None or any(c.isspace() for c in url):
+                raise ValueError("Invalid source")
+            links.append(f'<a href="{escape(url)}">{escape(label)}</a>')
+        title = escape(s["title"]+" · "+s["place"]+", "+s["code"])
+        entries.append(f'<li><strong>{title}</strong><br>' + ' · '.join(links) + '</li>')
+    return page.replace("{{REVIEW_DATE}}", day.strftime("%d %B %Y")).replace("{{INDEX}}", "<ul>"+"".join(entries)+"</ul>")
 
 
 def build(root=ROOT):
@@ -109,6 +142,7 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        page = atlas_page(page, json.loads((stage / "atlas.json").read_text(encoding="utf-8")))
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

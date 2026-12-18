@@ -1,16 +1,23 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "hauntatlas",
+  "title": "Haunt Atlas",
+  "description": "Explore Canadian ghost stories on a map. Compare folklore with dated historical evidence and check the original sources.",
+  "category": "places",
+  "tags": [
+    "Canada",
+    "ghost stories",
+    "folklore",
+    "history",
+    "haunted places",
+    "Parks Canada"
+  ],
+  "icon": "map",
+  "url": "/hauntatlas/",
+  "source": "https://github.com/jsdyer/hauntatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Compare local legends with historical records from Parks Canada, heritage sites and archives."
   }
 }

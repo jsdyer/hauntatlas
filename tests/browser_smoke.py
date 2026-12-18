@@ -1,16 +1,15 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise local navigation, historical handoffs, filtering and print in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
-import sys
 import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -19,75 +18,77 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    screenshots = ROOT / "browser-checks"
+    screenshots = ROOT / 'browser-checks'
     screenshots.mkdir(exist_ok=True)
+    data = json.loads((ROOT / 'dist/atlas.json').read_text())
     with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
+        shutil.copytree(ROOT / 'dist', Path(temporary) / 'hauntatlas')
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=temporary))
         threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f'http://127.0.0.1:{server.server_port}/hauntatlas/'
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
-                assert not errors, errors
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+                for width in (1280, 390, 320):
+                    page = browser.new_page(viewport={'width':width, 'height':900})
+                    page.set_default_timeout(6000)
+                    errors, requests = [], []
+                    page.on('pageerror', lambda e:errors.append(str(e)))
+                    page.on('request', lambda req:requests.append(req.url))
+                    page.goto(base)
+                    page.wait_for_selector('#place')
+                    assert 'Lower Fort Garry' in page.inner_text('#place')
+                    assert 'gravel' in page.inner_text('#legend')
+                    assert page.locator('#pins button').count()==len(data['stories'])
+                    assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                    page.screenshot(path=screenshots / f'atlas-{width}.png',full_page=True)
+                    for story in data['stories']:
+                        page.locator('#pins [data-story="'+story['id']+'"]').click()
+                        assert page.inner_text('#title')==story['title']
+                        assert page.get_attribute('#story-source','href')==story['storySource'][1]
+                        assert page.get_attribute('#record-source','href')==story['recordSource'][1]
+                        assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                    page.fill('#search','Banff')
+                    page.press('#search','Enter')
+                    assert '1888' in page.inner_text('#record')
+                    assert page.get_attribute('#permalink','href')=='#banff'
+                    page.press('#reveal','Enter')
+                    assert 'no written confirmation' in page.inner_text('#answer')
+                    page.click('#compare')
+                    assert 'Montmorency Falls' in page.inner_text('#comparison')
+                    assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                    deep = page.get_attribute('#pairlink','href')
+                    assert deep=='#banff/montmorency'
+                    page.fill('#search','<script>no matches</script>')
+                    assert page.locator('#case').is_hidden()
+                    assert 'No matches' in page.inner_text('#count')
+                    page.click('#reset')
+                    page.select_option('#theme','Lights')
+                    page.click('#next')
+                    assert 'Halifax Citadel' in page.inner_text('#place')
+                    assert all(url.startswith('http://127.0.0.1:') and 'Banff' not in url for url in requests)
+                    page.goto(base+deep)
+                    page.reload()
+                    page.wait_for_selector('#comparison section')
+                    assert page.locator('#comparison section').count()==2
+                    assert 'Banff Springs' in page.inner_text('#comparison')
+                    assert 'La Dame blanche' in page.inner_text('#comparison')
+                    page.select_option('#second','signal-hill')
+                    assert 'Signal Hill' in page.inner_text('#comparison')
+                    page.locator('#comparison button').click()
+                    assert 'Signal Hill' in page.inner_text('#place')
+                    page.emulate_media(media='print')
+                    assert page.locator('#answer').is_visible()
+                    assert not errors, errors
+                    page.close()
+                nojs = browser.new_page(java_script_enabled=False)
+                nojs.goto(base)
+                assert nojs.locator('#sources li').count()==len(data['stories'])
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
+            print('Passed map, source links, search, keyboard reveal, pair links, print and mobile.')
         finally:
             server.shutdown()
 
 
-if __name__ == "__main__":
+if __name__=='__main__':
     main()
