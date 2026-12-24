@@ -1,4 +1,4 @@
-import {matches, step, paired} from './model.mjs';
+import {matches, step, paired, guideMatches} from './model.mjs';
 const $=id=>document.getElementById(id);
 const element=(tag,text)=>{
   const e=document.createElement(tag);
@@ -17,7 +17,64 @@ function reference(link, [label,url]) {
 }
 const name=s=>s.code+' · '+s.place+' — '+s.title;
 
+// Keep the source guide usable even if the story data cannot load.
+function guide() {
+  const choices=[...$('nl-choices').querySelectorAll('button')];
+  const entries=[...$('nl-list').children].map(node=>({
+    node,category:node.dataset.topic,text:node.textContent
+  }));
+  const search=$('nl-search');
+  const root='#newfoundland';
+  let topic;
+  function show(chosen,query='') {
+    topic=choices.some(c=>c.dataset.topic===chosen) ? chosen : choices[0].dataset.topic;
+    const visible=new Set(guideMatches(entries,topic,query));
+    for(const e of entries) e.node.hidden=!visible.has(e);
+    for(const c of choices) c.setAttribute('aria-pressed',String(c.dataset.topic===topic));
+    $('nl-count').textContent=visible.size ?
+      visible.size+' of '+entries.length+' guide entries' : 'No match in this guide. Try a region or choose All.';
+    // Typed text never goes into the address or into external searches.
+    $('nl-share').hidden=!!query;
+    $('nl-share').href=root+'/'+topic;
+  }
+  function restore() {
+    search.value='';
+    show(location.hash.split('/')[1]);
+  }
+  for(const c of choices) c.onclick=()=>{
+    search.value='';
+    show(c.dataset.topic);
+    history.replaceState(null,'',$('nl-share').href);
+  };
+  search.oninput=()=>{
+    show('all',search.value.trim());
+    history.replaceState(null,'',root+'/all');
+  };
+  $('nl-share').onclick=async event=>{
+    if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const url=$('nl-share').href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if(url===$('nl-share').href) $('nl-count').textContent='Guide link copied.';
+    } catch {
+      if(url===$('nl-share').href) $('nl-count').textContent='Copy this address — '+url;
+    }
+  };
+  $('nl-tools').hidden=false;
+  restore();
+  return function follow() {
+    if(location.hash.split('/')[0]!==root) return;
+    restore();
+    $('newfoundland').focus({preventScroll:true});
+    $('newfoundland').scrollIntoView({block:'start'});
+  };
+}
+const followGuide=guide();
+window.addEventListener('hashchange',followGuide);
+
 function atlas({stories,start}) {
+  document.querySelector('.nl-story').hidden=false;
   let active, rows;
   const byId=id=>stories.find(s=>s.id===id);
   for(const theme of [...new Set(stories.map(s=>s.theme))].sort()) $('theme').add(new Option(theme,theme));
@@ -53,6 +110,7 @@ function atlas({stories,start}) {
     $('title').textContent=s.title;
     $('place').textContent=s.place+' · '+s.town+', '+s.province;
     $('legend').textContent=s.legend;
+    $('nl-jump').hidden=s.code!=='NL';
     reference($('story-source'),s.storySource);
     $('record').replaceChildren(...s.history.flatMap(([date,detail])=>[element('dt',date),element('dd',detail)]));
     reference($('record-source'),s.recordSource);
@@ -177,3 +235,4 @@ try {
   $('loading').hidden=false;
   $('loading').textContent='Could not load the interactive map. Try reloading, or open the source list below.';
 }
+followGuide();

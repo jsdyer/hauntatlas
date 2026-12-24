@@ -136,3 +136,32 @@ li{margin-bottom:.8rem}
 }
 
 #search::placeholder{color:#bdc8d9;opacity:1}
+
+#newfoundland{margin-top:1.5rem;padding:clamp(.95rem,2vw,1.65rem);border:1px solid #48716f;border-radius:10px;background:linear-gradient(125deg,#10353c,#162840);scroll-margin-top:5rem}
+#newfoundland .bar{color:#cde4e5}
+#newfoundland .eyebrow{color:var(--mint)}
+#newfoundland h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:.65rem 0}
+#newfoundland>p{max-width:85ch}
+#nl-tools{display:grid;grid-template-columns:1fr minmax(14rem,29%);gap:.6rem 1.4rem;align-items:end;margin:1rem 0}
+#nl-tools .bar{grid-column:1/-1;overflow-wrap:anywhere}
+#nl-choices{display:flex;flex-wrap:wrap;gap:.5rem}
+#nl-choices button{background:#0b2331;color:var(--mint);border:1px solid #6baba7;font-size:.92rem}
+#nl-choices button:hover{border-color:white;color:white}
+#nl-choices [aria-pressed=true]{color:#122135;background:var(--mint)}
+#nl-search::placeholder{color:#bfd2e0;opacity:1}
+#nl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:1rem 0}
+#nl-list article{min-width:0;border-top:3px solid #7ccec6;background:#101e31;padding:1rem 1.1rem 1.2rem;border-radius:4px}
+#nl-list article[data-topic=legends]{border-top-color:var(--gold)}
+#nl-list article[data-topic=research]{border-top-color:#bac7ff}
+#nl-list h3{font:normal 1.55rem/1.18 Georgia,serif;letter-spacing:normal;text-transform:none}
+#nl-list p{color:#d9e3ee;max-width:68ch;margin:.65rem 0 1rem}
+#nl-list a{display:block;width:fit-content;font-weight:600;font-size:.94rem;margin-top:.65rem}
+#newfoundland .nl-note{font-size:.9rem;color:#d6e2e9;max-width:100%;margin-top:1.1rem}
+@media(max-width:920px){#nl-tools{grid-template-columns:1fr}}
+@media(max-width:540px){
+ #nl-choices{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+ #nl-choices button{padding:.5rem .25rem;font-size:.86rem}
+ header a[href="#newfoundland"]{order:3;width:100%}
+ #nl-tools .bar{font-size:.84rem}
+}
+@media print{#newfoundland,#nl-jump{display:none!important}}

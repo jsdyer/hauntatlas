@@ -50,3 +50,15 @@ test('source handoffs use the reviewed records for the map examples',()=>{
   assert.match(get('signal-hill').storySource[1],/#page=64$/);
   assert.match(get('montmorency').recordSource[1],/#page=34$/);
 });
+
+test('guide topics and multi-word searches adapt to another place',async()=>{
+  const {guideMatches}=await import('../web/model.mjs');
+  const records=[{category:'places',text:'Joe Batt’s Arm on Fogo Island'},
+                 {category:'legends',text:'Ghost ships'}];
+  assert.deepEqual(guideMatches(records,'places'),[records[0]]);
+  assert.deepEqual(guideMatches(records,'legends',"batt's FOGO"),[records[0]]);
+  assert.deepEqual(guideMatches(records,'all','xyz'),[]);
+  records.push({category:'places',text:'Gaspé'});
+  assert.equal(guideMatches(records,'places').length,2);
+  assert.deepEqual(guideMatches(records,'all','gaspe'),[records[2]]);
+});

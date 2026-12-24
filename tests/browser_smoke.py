@@ -77,13 +77,45 @@ def main():
                     assert 'Signal Hill' in page.inner_text('#comparison')
                     page.locator('#comparison button').click()
                     assert 'Signal Hill' in page.inner_text('#place')
+                    page.click('#nl-jump')
+                    assert page.url.endswith('#newfoundland')
+                    assert page.locator('#nl-list article:visible').count()==3
+                    assert page.locator('#nl-list a[href^="https://maphub.net/"]').is_visible()
+                    assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                    page.locator('#newfoundland').screenshot(path=screenshots / f'guide-{width}.png')
+                    page.press('#nl-choices [data-topic=places]','Enter')
+                    assert page.url.endswith('#newfoundland/places')
+                    page.reload()
+                    page.wait_for_selector('#nl-tools')
+                    assert page.locator('#nl-list article:visible').count()==5
+                    page.fill('#nl-search',"Joe Batt's")
+                    assert page.locator('#nl-list article:visible h3').inner_text()=='Central Newfoundland'
+                    page.fill('#nl-search','Murray-Bergquist')
+                    assert page.locator('#nl-list article:visible h3').inner_text()=='Ghost ships'
+                    assert 'Murray' not in page.url and page.locator('#nl-share').is_hidden()
+                    page.fill('#nl-search','<script>unmatched</script>')
+                    assert 'No match' in page.inner_text('#nl-count')
+                    page.click('#nl-choices [data-topic=research]')
+                    assert page.locator('#nl-list article:visible').count()==3
+                    assert page.get_attribute('#nl-share','href')=='#newfoundland/research'
+                    assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                    page.click('#nl-share')
+                    page.wait_for_function("document.querySelector('#nl-count').textContent.toLowerCase().includes('cop')")
+                    page.click('#nl-choices [data-topic=all]')
+                    page.click('.nl-story')
+                    page.wait_for_function("document.querySelector('#place').textContent.includes('Signal Hill')")
+                    assert all(url.startswith('http://127.0.0.1:') for url in requests)
                     page.emulate_media(media='print')
+                    assert page.locator('#newfoundland').is_hidden()
                     assert page.locator('#answer').is_visible()
                     assert not errors, errors
                     page.close()
                 nojs = browser.new_page(java_script_enabled=False)
                 nojs.goto(base)
                 assert nojs.locator('#sources li').count()==len(data['stories'])
+                assert nojs.locator('#nl-list article:visible').count()==11
+                assert nojs.locator('#nl-tools').is_hidden()
+                assert nojs.locator('a[href*="archival-finding-aids"]').first.is_visible()
                 browser.close()
             print('Passed map, source links, search, keyboard reveal, pair links, print and mobile.')
         finally:

@@ -26,3 +26,12 @@ export function paired(stories, primary, requested) {
     other.theme===primary.theme ? 'Look for the same theme in two settings. Which details change?' :
       'Which parts can a historian date at each site?'};
 }
+
+export function guideMatches(entries, topic, query='') {
+  const terms=words(query).filter(Boolean);
+  return entries.filter(({category,text})=>{
+    if (!terms.length) return topic==='all' || category===topic;
+    const termsInEntry=words(text);
+    return terms.every(term=>termsInEntry.some(word=>word.includes(term)));
+  });
+}

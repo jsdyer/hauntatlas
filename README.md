@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Follow three footsteps at Lower Fort Garry and use Parks Canada’s guide to check which building they lead to. Search Banff, check the hotel’s account of the bride, then compare it with La Dame blanche at Montmorency Falls. The two stories share an image. Their sources establish different things.
+Open the Newfoundland and Labrador guide and follow Karin Murray-Bergquist’s ghost ship map. Choose Communities or search Fogo to find Memorial’s regional inventories. Compare Signal Hill’s March 1944 setting with its April 1950 publication.
 <!-- /coolcode:guide -->
 
 ## Reading a story
@@ -21,11 +22,21 @@ The selection reviewed 18 December 2026 covers one place in each Canadian provin
 - For Signal Hill, read Edward Saunig’s story in the April 1950 Atlantic Guardian, printed pages 62–63 and 70. In [Memorial University’s scan](https://dai.mun.ca/pdfs/guardian/AG_V07N04.pdf#page=64), the viewer pages are 64–65 and 72. The narrator sets the story in March 1944. The 1950 date refers to publication. PDF pages in the atlas use viewer numbering.
 - The map marks approximate areas with editorial dots. The St. Louis dot indicates the village. The former rail corridor is private. The bay marker uses the Bathurst area. Regional labels are offset from dots for readability. The lighthouse illustration is decorative. This atlas offers no directions to investigate private property.
 
+## Newfoundland and Labrador guide
+
+[Legends](https://coolcode.ca/hauntatlas/#newfoundland) connects the Signal Hill entry with a printed source and links to [Ghost Ships of Newfoundland and Labrador](https://maphub.net/KarinMB/ghost-ships-of-newfoundland-and-labrador). [Memorial’s account of Karin Murray-Bergquist’s project](https://www.mun.ca/munfla/students/student-assistant-projects/) explains how it began. A pin on that map represents a documented tradition. It cannot establish that a ship appeared.
+
+Choose [Communities](https://coolcode.ca/hauntatlas/#newfoundland/places) to browse regional collections in Memorial’s Digital Archives Initiative. Look for Bay Roberts in the Avalon inventory and the [geographic finding aids](https://www.mun.ca/munfla/collection/archival-finding-aids/). Try [Research guides](https://coolcode.ca/hauntatlas/#newfoundland/research) to check terms and locate [folklore theses](https://www.mun.ca/munfla/collection/theses-finding-aids/). Search matches the text of these short guides only. The entire guide works as a set of links without JavaScript.
+
+The guide points to the publishers’ pages. It contains no catalogue export, map pins, transcripts or recordings. Check [MUNFLA’s collection page](https://www.mun.ca/munfla/collection/) for access information. Ask the archive and relevant rights holders about reuse and respect community protocols.
+
 ## Privacy
 
-Search and comparisons run in the browser. Only public story IDs enter address fragments. The app saves no search history or location and never requests device coordinates. The standard CoolCode navigation and aggregate counter load on the public site. The browser contacts a source site only when following a link. Several documents are large PDFs. Copying uses the clipboard on request, with a text fallback.
+Search and comparisons run in the browser. Story and guide links share only public IDs and section names. Typed queries stay out of the address. The app saves no search history or location and never requests device coordinates. The standard CoolCode navigation and aggregate counter load on the public site. The browser contacts a source site only when following a link. Several documents are large PDFs. Copying uses the clipboard on request, with a text fallback.
 
 ## Expand or customize
+
+To add a guide entry, edit `#nl-list` in [web/index.html](web/index.html). Add an article with the relevant `data-topic`, a short original research question and public HTTPS links. Match each new topic with a button in `#nl-choices`. Check every destination and adjust the guide review date, browser expectations and approved domains in the tests when the reviewed set changes. The filters and counts use the published articles. Preserve the `newfoundland` fragment for the guide.
 
 1. Add a story to [web/atlas.json](web/atlas.json). Keep existing IDs stable. Use a lowercase hyphenated ID, two-letter region code, province or territory, place, town, title, theme, short legend and optional aliases. The start ID, search index, theme choices, story count, arrows, map buttons and comparison lists all come from this file.
 2. Give each account a storySource and recordSource as separate label and HTTPS address pairs. Use extra for an optional third citation. Include PDF page numbers in labels and addresses. Record history as an array of date and detail pairs, preserving each source’s precision. Supply a question, an explanation in answer, another story ID in related, and a prompt explaining the connection. Keep the legend and the verifiable claims distinct. Revisit the original documents before changing reviewed. Update this scope note if coverage changes.

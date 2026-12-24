@@ -13,7 +13,7 @@
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; method</a></header>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#newfoundland">Newfoundland and Labrador guide</a><a href="#sources">Sources &amp; method</a></header>
 <main id="main">
   <div class="mast">
     <h1>{{TITLE}}</h1>
@@ -51,6 +51,7 @@
       <dl id="record"></dl>
       <a id="record-source" class="ref"></a>
       <a id="extra" class="ref" hidden></a>
+      <a id="nl-jump" class="ref" href="#newfoundland" hidden>Explore Newfoundland and Labrador folklore sources ↓</a>
       <section class="challenge" aria-labelledby="question">
         <h4 id="question"></h4>
         <button id="reveal" aria-expanded="false" aria-controls="answer">Check the evidence</button>
@@ -68,6 +69,84 @@
       <a href="#pair" id="pairlink" hidden>Link to this pair</a>
     </section>
   </div>
+  <section id="newfoundland" aria-labelledby="nl-heading" tabindex="-1">
+    <div class="bar"><span class="eyebrow">Archive guide</span><span>Reviewed 23 December 2026</span></div>
+    <h2 id="nl-heading">Newfoundland and Labrador folklore</h2>
+    <p>Where did a story first appear in print? Who collected a local version? Follow a legend, browse a community’s traditions or look for a researcher’s account.</p>
+    <div id="nl-tools" hidden>
+      <div role="group" aria-label="Browse the folklore guide" id="nl-choices">
+        <button data-topic="legends" aria-pressed="true">Legends</button>
+        <button data-topic="places" aria-pressed="false">Communities</button>
+        <button data-topic="research" aria-pressed="false">Research guides</button>
+        <button data-topic="all" aria-pressed="false">All</button>
+      </div>
+      <label>Search all guide entries<input id="nl-search" type="search" maxlength="100" placeholder="Try Fogo, ships or theses" autocomplete="off"></label>
+      <div class="bar"><span id="nl-count" role="status"></span><a id="nl-share" href="#newfoundland">Copy section link</a></div>
+    </div>
+    <div id="nl-list">
+      <article data-topic="legends">
+        <h3>Ghost ships</h3>
+        <p>Karin Murray-Bergquist mapped maritime legends using Memorial’s folklore survey cards. Choose a pin. Does it mark the place named in the tale, the place it was collected, or is that unclear?</p>
+        <a href="https://maphub.net/KarinMB/ghost-ships-of-newfoundland-and-labrador">Ghost Ships of Newfoundland and Labrador</a>
+        <a href="https://www.mun.ca/munfla/students/student-assistant-projects/">How the map began at MUNFLA</a>
+      </article>
+      <article data-topic="legends">
+        <h3>Signal Hill in print</h3>
+        <p>A St. John’s story set in March 1944 appeared in a magazine in April 1950. Compare the date inside the tale with the date on the issue. Which one tells us when readers could have seen it?</p>
+        <a href="https://dai.mun.ca/pdfs/guardian/AG_V07N04.pdf#page=64">Atlantic Guardian · PDF pages 64–65 and 72</a>
+        <a href="#signal-hill" class="nl-story" hidden>Read the Signal Hill entry ↑</a>
+      </article>
+      <article data-topic="legends">
+        <h3>The Old Hag</h3>
+        <p>Look under Thematic Finding Aids for this local name for a night-time experience. As you read, distinguish what a person describes from how a researcher groups the account.</p>
+        <a href="https://www.mun.ca/munfla/collection/archival-finding-aids/">MUNFLA thematic guides</a>
+      </article>
+      <article data-topic="places">
+        <h3>Avalon Peninsula</h3>
+        <p>Follow Bay Roberts or Harbour Grace through both collections. Compare the topics in a geographic finding aid with material available online for the same community.</p>
+        <a href="https://dai.mun.ca/digital/ich_avalon">Avalon heritage inventory</a>
+        <a href="https://www.mun.ca/munfla/collection/archival-finding-aids/">MUNFLA geographic guides</a>
+      </article>
+      <article data-topic="places">
+        <h3>Eastern Newfoundland</h3>
+        <p>Try Champney’s West on the Bonavista Peninsula. Look for an earlier name for the same community. Would a search for today’s name alone miss a reference?</p>
+        <a href="https://dai.mun.ca/digital/ich_en">Eastern heritage inventory</a>
+      </article>
+      <article data-topic="places">
+        <h3>Central Newfoundland</h3>
+        <p>Compare the dates of fieldwork for Deep Bay and Joe Batt’s Arm on Fogo Island. Look for a tradition documented on more than one visit.</p>
+        <a href="https://dai.mun.ca/digital/ich_cn">Central heritage inventory</a>
+      </article>
+      <article data-topic="places">
+        <h3>Western Newfoundland</h3>
+        <p>Start with Conche or Deer Lake. For a wider search, use the Humber Valley guide to find material arranged by place.</p>
+        <a href="https://dai.mun.ca/digital/ich_wn">Western heritage inventory</a>
+        <a href="https://www.mun.ca/munfla/collection/archival-finding-aids/">Find the Humber Valley guide</a>
+      </article>
+      <article data-topic="places">
+        <h3>Labrador</h3>
+        <p>Choose a place in the Labrador guide, then check the subject headings. For any item you find, look for the community’s guidance on access and sharing.</p>
+        <a href="https://dai.mun.ca/digital/ich_lab">Labrador heritage inventory</a>
+        <a href="https://www.mun.ca/munfla/collection/archival-finding-aids/">Find the Labrador guide</a>
+      </article>
+      <article data-topic="research">
+        <h3>Start with a subject</h3>
+        <p>Use the subject list for what a story is about and the genre list for what kind of material it is. Then check the geographic and thematic finding aids for relevant holdings.</p>
+        <a href="https://www.mun.ca/munfla/collection/archival-finding-aids/">MUNFLA finding aids and term lists</a>
+      </article>
+      <article data-topic="research">
+        <h3>Trace a thesis</h3>
+        <p>Find a topic in the Department of Folklore’s subject index, then locate the thesis by year. Check the research dates separately from the year the degree was awarded.</p>
+        <a href="https://www.mun.ca/munfla/collection/theses-finding-aids/">Memorial’s folklore theses</a>
+      </article>
+      <article data-topic="research">
+        <h3>Find an oral tradition</h3>
+        <p>Choose Folk Belief in Memorial’s oral traditions inventory. Look for an account of a ghost ship or fairies. What can you learn about the occasion when someone told the story?</p>
+        <a href="https://dai.mun.ca/digital/ich_oral">Oral Traditions and Expressions</a>
+      </article>
+    </div>
+    <p class="nl-note">The <a href="https://www.mun.ca/munfla/collection/">Memorial University Folklore and Language Archive (MUNFLA)</a> lists current catalogue access conditions. The regional links open the Intangible Cultural Heritage Inventory at Memorial’s <a href="https://dai.mun.ca/">Digital Archives Initiative</a>. A finding aid describes holdings. Check access conditions, rights and community protocols before sharing material.</p>
+  </section>
   <section id="sources">
     <div class="bar"><h2>Reading the sources</h2><span>Reviewed {{REVIEW_DATE}}</span></div>
     <p>The atlas pairs each retelling with dated evidence about the setting or the story’s circulation. A building record can date a room. A printed story can date a telling. Neither establishes a haunting. This is a curated selection, with some accounts of death and loss.</p>

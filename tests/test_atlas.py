@@ -37,3 +37,25 @@ class AtlasValidation(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.render()
                 self.first[key] = before
+
+    def test_guide_contains_only_public_destinations(self):
+        from html.parser import HTMLParser
+        from urllib.parse import urlsplit
+        links = []
+
+        class GuideLinks(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag=='a':
+                    links.append(dict(attrs)['href'])
+
+        page = (ROOT / 'web/index.html').read_text()
+        GuideLinks().feed(page.split('<div id="nl-list">')[1].split('<section id="sources">')[0])
+        self.assertIn('https://www.mun.ca/munfla/collection/archival-finding-aids/', links)
+        self.assertIn('https://dai.mun.ca/digital/ich_lab', links)
+        for url in links:
+            if url=='#signal-hill':
+                continue
+            parsed = urlsplit(url)
+            self.assertEqual(parsed.scheme, 'https')
+            self.assertIn(parsed.netloc, ('www.mun.ca', 'maphub.net', 'dai.mun.ca'))
+            self.assertFalse(parsed.query)
