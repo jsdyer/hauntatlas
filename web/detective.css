@@ -1,0 +1,115 @@
+.mast{padding:.9rem 0 1rem;background-size:auto 100%}
+.mast h1{font-size:clamp(2.4rem,4vw,3.2rem)}
+.mast p{font-size:1rem;margin-top:.2rem}
+#case-nav{display:flex;gap:1.2rem;align-items:center;margin-bottom:.65rem;font-size:.96rem;font-weight:700}
+#case-nav a{color:var(--paper)}
+#open-game{background:#92e0cb}
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#dossier{
+  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  grid-template-rows:1fr auto;
+  border:1px solid #536078;border-radius:13px;
+  background:#192b3e;overflow:hidden;margin:0 0 2rem;
+  box-shadow:0 16px 45px #060e1a66;scroll-margin-top:.5rem
+}
+#scene-file{display:flex;flex-direction:column;background:linear-gradient(#273951,#152740)}
+#scene{display:block;width:100%;height:auto;flex:none}
+#legend-strip{padding:1rem clamp(1rem,2.2vw,1.6rem);flex:1;display:grid;align-content:center}
+#file-name,#verdict{font-size:.81rem;text-transform:uppercase;letter-spacing:.07em;font-weight:760;color:var(--gold);margin:0}
+#rumour{font:normal clamp(1.05rem,1.7vw,1.36rem)/1.36 Georgia,serif;margin:.3rem 0 0;color:#fff6e2}
+#desk{color-scheme:light;background:#fff3db;color:#19293e;padding:clamp(1.1rem,1.9vw,1.6rem);grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+#desk :focus-visible{outline-color:#983614}
+#desk a,#desk .plain{color:#80391b}
+#desk a:visited{color:#674077}
+#desk button{border-radius:8px}
+#file-tools{display:flex;align-items:center;gap:.72rem}
+#file-tools label{flex:1;min-width:0}
+#file-picker{background:#fffaf1;color:#202d3d;border:1px solid #aa997d;padding:.5rem .48rem;margin:0;font-weight:600;text-overflow:ellipsis}
+#points{font-weight:750;font-size:.86rem;font-variant-numeric:tabular-nums;color:#195648}
+#lamps{display:flex;gap:5px;padding-top:.78rem;flex-wrap:wrap}
+#lamps i{flex:1;min-width:4px;height:5px;border-radius:5px;background:#ddcbb1}
+#lamps i.tried{background:#267263}
+#lamps i.current{background:#d46b2e}
+#mystery,#proof{display:flex;flex-direction:column;flex:1;justify-content:center;gap:.9rem;padding-top:1.1rem}
+#desk h2{font-size:clamp(1.78rem,2.8vw,2.35rem);line-height:1.08;outline:none}
+#desk h2:focus-visible{outline:none}
+#leads{display:grid;gap:10px}
+#leads button{padding:.63rem .85rem;display:flex;gap:.8rem;align-items:center;min-height:52px;text-align:left;
+ background:#fffaf1;color:#1b2a40;border:1px solid #bda786;line-height:1.25;box-shadow:0 2px #dbc4a5}
+#leads span{display:grid;place-items:center;flex:none;border-radius:50%;width:1.65rem;height:1.65rem;background:#21384c;color:#ffe8ae;font:.9rem Georgia,serif}
+#leads button:hover{background:#faddae;border-color:#ab631a}
+#tip{border-left:4px solid #bb471d;padding:.36rem .7rem;margin:0;background:#f7ddb5}
+#game-actions,.clue-row{display:flex;align-items:center;gap:8px 1.1rem;justify-content:space-between;flex-wrap:wrap}
+#game-actions{padding:.35rem clamp(1rem,2.2vw,1.6rem);border-top:1px solid #3e5470;background:#132339}
+#game-actions,#desk .plain{font-size:.94rem}
+#game-actions a,#dossier .plain{text-decoration:underline;text-underline-offset:.22em;font-weight:650}
+#dossier .plain{background:transparent;padding:.35rem 0}
+#game-actions button{color:var(--gold)}
+#score-note{margin:0;font-size:.86rem;font-weight:650;color:#175c4a}
+#score-note:empty,#share-message:empty{display:none}
+#share-message{font-size:.88rem;color:var(--mint);overflow-wrap:anywhere}
+#proof{gap:.78rem}
+#verdict{color:#90441a}
+#distinction{margin:0}
+#footnotes{display:grid;gap:.55rem;font-size:.9rem;line-height:1.3}
+#next-file{background:#194e47;color:#fff8e5;padding:.7rem 1rem}
+#next-file:hover{background:#123232}
+#scene-file.lit #lamp-halo{transform:scale(2);transform-origin:0px 58px}
+#scene-file.lit #legend-strip{background:#374042}
+@media(prefers-reduced-motion:no-preference){
+  .beam{transform-origin:400px 60px;animation:beam-pan 6s ease-in-out infinite alternate}
+  .flash{animation:pulse 3.2s ease-in-out infinite alternate}
+  #lamp-halo{transition:transform .48s ease}
+  #proof{animation:found .32s ease-out}
+  @keyframes beam-pan{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
+  @keyframes pulse{from{opacity:.65}to{opacity:.99}}
+  @keyframes found{from{transform:translateY(5px);opacity:.3}to{transform:translateY(0);opacity:1}}
+}
+@media(max-width:1040px){
+  #desk{padding:1rem}
+  #game-actions{padding:.25rem 1rem}
+}
+@media(max-width:830px){
+  .mast{background-size:40% auto}
+  #dossier{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  #scene-file{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  #desk{grid-row:auto;grid-column:1}
+  #legend-strip{padding:.75rem}
+  #rumour{font-size:1.05rem}
+  #desk h2{font-size:1.62rem}
+  #mystery,#proof{padding-top:.76rem;gap:.63rem}
+  #leads{gap:7px}
+  #leads button{min-height:45px;padding:.48rem .7rem}
+  #game-actions{padding:.16rem .9rem}
+}
+@media(max-width:600px){
+  .mast{padding:.6rem 0;background-position:right top;background-size:41% 66px}
+  .mast p{font-size:.94rem;line-height:1.25;max-width:none;margin-top:.44rem}
+  .mast h1{font-size:clamp(2rem,8.3vw,2.5rem);margin:0}
+  .mast [data-coolcode-commitments]{font-size:.83rem}
+  #case-nav{font-size:.88rem;gap:1rem}
+  #case-nav button{padding:.45rem .7rem}
+  #scene-file{display:block}
+  #desk{padding:.8rem}
+  #legend-strip{padding:.73rem .86rem}
+  #file-name,#verdict{font-size:.76rem}
+  #rumour{font-size:1rem;margin-top:.18rem;line-height:1.26}
+  #leads button{font-size:.95rem;gap:.56rem}
+  #lamps{padding-top:.57rem}
+  #points{font-size:.8rem}
+  #distinction{font-size:.96rem}
+  #game-actions{font-size:.88rem}
+}
+@media(max-width:370px){
+  #case-nav{gap:.75rem;font-size:.8rem}
+  #case-nav button{padding:.35rem}
+  #desk{padding:.7rem}
+  #desk h2{font-size:1.44rem}
+  #file-tools{gap:.38rem}
+  #leads button{font-size:.89rem}
+}
+@media print{
+  #dossier,#case-nav{display:none}
+}
+a.outbound::after{content:' →';display:inline-block;transform:rotate(-45deg);margin-left:.2em}
+@media(min-width:831px){#dossier{min-height:26.5rem}}

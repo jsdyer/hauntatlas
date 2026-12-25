@@ -42,6 +42,34 @@ def main():
                     assert page.locator('#pins button').count()==len(data['stories'])
                     assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
                     page.screenshot(path=screenshots / f'atlas-{width}.png',full_page=True)
+                    assert page.locator('#file-picker option').count()==len(data['stories'])
+                    page.press('#hint','Enter')
+                    assert '109' in page.inner_text('#tip')
+                    page.locator('#leads button').nth(1).press('Enter')
+                    assert page.url.endswith('#case=west-point&view=answer')
+                    assert '1875' in page.inner_text('#fact') and '1984' in page.inner_text('#distinction')
+                    assert '1 / 1' in page.inner_text('#points')
+                    page.click('#retry')
+                    page.locator('#leads button').first.click()
+                    assert '1 / 1' in page.inner_text('#points')
+                    page.click('#deep-story')
+                    assert 'White sails' in page.inner_text('#title')
+                    page.click('#play-file')
+                    page.wait_for_selector('#leads button')
+                    assert page.url.endswith('#case=west-point&view=play')
+                    page.click('#skip-case')
+                    remaining={story['id']:story for story in data['stories'] if story['id']!='west-point'}
+                    while remaining:
+                        story=remaining.pop(page.input_value('#file-picker'))
+                        assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                        page.locator('#leads button').first.click()
+                        assert page.get_attribute('#archive','href')==story['recordSource'][1]
+                        assert page.get_attribute('#folklore','href')==story['storySource'][1]
+                        assert page.evaluate('innerWidth>=document.documentElement.scrollWidth')
+                        if not remaining:
+                            assert 'Final score' in page.inner_text('#score-note')
+                        page.click('#next-file')
+                    assert 'Case 1 of' in page.inner_text('#points')
                     for story in data['stories']:
                         page.locator('#pins [data-story="'+story['id']+'"]').click()
                         assert page.inner_text('#title')==story['title']
@@ -117,7 +145,7 @@ def main():
                 assert nojs.locator('#nl-tools').is_hidden()
                 assert nojs.locator('a[href*="archival-finding-aids"]').first.is_visible()
                 browser.close()
-            print('Passed map, source links, search, keyboard reveal, pair links, print and mobile.')
+            print('Passed detective game, map, source links, search, keyboard reveal, pair links, print and mobile.')
         finally:
             server.shutdown()
 

@@ -7,23 +7,222 @@
   <meta name="referrer" content="no-referrer">
   <title>Canadian ghost stories and their history | Haunt Atlas · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./detective.css">
   <link rel="icon" href="./lantern.svg" type="image/svg+xml">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#newfoundland">Newfoundland and Labrador guide</a><a href="#sources">Sources &amp; method</a></header>
 <main id="main">
   <div class="mast">
     <h1>{{TITLE}}</h1>
-    <p>Pick a Canadian ghost story. See where the historical record ends and the legend begins.</p>
+    <p>Play detective. Read a Canadian ghost story and pick the detail the records can prove.</p>
     {{COMMITMENTS}}
   </div>
+  <nav id="case-nav" aria-label="Haunt Atlas sections" hidden>
+    <button id="open-game">Play detective</button><a href="#browse" id="jump-map">Story map</a><a href="#newfoundland">NL guide</a>
+  </nav>
+  <section id="dossier" aria-labelledby="case-ask" hidden>
+    <div id="scene-file">
+      <svg id="scene" aria-hidden="true" viewBox="0 0 540 272" width="540" height="272" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="twilight" x2="0" y2="1">
+            <stop stop-color="#112137"/><stop offset=".37" stop-color="#315374"/><stop offset=".72" stop-color="#e38367"/><stop offset="1" stop-color="#edb074"/>
+          </linearGradient>
+          <linearGradient id="surf" x2="0" y2="1"><stop stop-color="#428b92"/><stop offset="1" stop-color="#10263a"/></linearGradient>
+          <radialGradient id="shine"><stop stop-color="#fffacb"/><stop offset=".12" stop-color="#ffce59" stop-opacity=".92"/><stop offset=".39" stop-color="#ff9e39" stop-opacity=".43"/><stop offset="1" stop-color="#ffae30" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff3ae" stop-opacity="0"/><stop offset="1" stop-color="#fff3ae" stop-opacity=".65"/></linearGradient>
+          <path id="star" d="m0-5 1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="#ffffde"/>
+          <g id="fir" fill="currentColor"><path d="M0 0l-14 32 6-3-14 25 10-4-16 27 25-4v23h6V73l25 4-16-27 10 4L8 29l6 3Z"/></g>
+          <g id="grove">
+            <use href="#fir" x="4" transform="translate(0,47) scale(.74)"/>
+            <use href="#fir" x="38" y="11"/><use href="#fir" x="80" y="40"/><use href="#fir" x="110" y="17"/>
+            <use href="#fir" x="147" y="48"/><use href="#fir" x="182" y="11"/><use href="#fir" x="212" y="34"/>
+          </g>
+          <g id="town">
+            <path fill="#364c66" d="M0 162l90-65 29 18 38-40 66 59 23-23 17 9 43-35 30 20 73-35 52 26 51-28 28 14v142H0z"/>
+            <path fill="#203c58" d="M0 121q121 24 200 15t142 5q108-39 198-15v95H0Z"/>
+            <g color="#19344a"><use href="#grove" transform="translate(0 95) scale(.86)"/><use href="#grove" transform="translate(381 76) scale(.91)"/></g>
+          </g>
+          <g id="ship">
+            <ellipse cx="101" cy="79" rx="95" ry="76" fill="url(#shine)" opacity=".8"/>
+            <path fill="#ff8149" d="M31 93Q9 78 25 51q2 17 14 15Q24 48 57 18q-15 36 14 41Q54 38 93 0q-2 29 9 31l24 31q24-19 12-38 21 8 23 36l15-11-8 41-43 17Z"/>
+            <path fill="#ffcc79" d="M46 91Q31 68 41 60l8 18 8-33 34 28 25-55 16 57 18-25-3 35 13-4-16 20Z"/>
+            <path stroke="#432e39" stroke-width="3.5" d="M78 18v85m46-74v74M45 34h60m-57 27h56m2-16h43"/>
+            <path fill="#fff5cf" d="M74 35q-17 11-19 23l19-4zm6 0q17 9 21 22l-21-3zM74 61Q44 74 42 87l32-5zm6 0q26 10 29 27l-29-6zm48-15q29 22 26 39l-26-6zm-7 1-21 15 21 13zM43 39 28 81l13-7Z"/>
+            <path fill="#202334" d="M17 85q44 15 112 4l45-7-27 26H45Z"/>
+            <path stroke="#ffc777" stroke-width="3" stroke-dasharray="5 8" d="M50 100h91"/>
+          </g>
+          <g id="ocean">
+            <path fill="#20394e" d="m0 154 62 10 40-19 57 11 89-10 39 6 33-13 83-3 49-18 88-12v76H0Z"/>
+            <path fill="url(#surf)" d="M0 173h540v99H0z"/>
+            <g stroke-linecap="round" fill="none">
+              <path stroke="#ffd18d" stroke-width="4" d="M134 184h76m-88 7h55m-27 8h85m-89 10h53m-28 12h41"/>
+              <path stroke="#7db8b6" stroke-width="3" d="M22 191h72m-9-12h42M7 207h40m43 0h25m164-25h56m-65 14h34m-61 13h88M82 233h44m76 2h60m-144 13h39m125-16h84m97-53h65"/>
+            </g>
+          </g>
+          <g id="beacon">
+            <use href="#ocean"/>
+            <path class="beam" fill="url(#ray)" d="M-36 62 409 55v11L-36 203Z"/>
+            <use class="drift" href="#ship" x="79" y="70"/>
+            <path fill="#132333" d="M226 239l48-27 37 2 38-25 38-4 51-8 16-7 86 4v98H204Z"/>
+            <path fill="#d6c5aa" d="M439 152h83v34h-83z"/><path fill="#963e3b" d="M430 155l18-25h59l25 25z"/>
+            <path stroke="#132435" stroke-width="11" d="M468 161v16m28-16v16"/>
+            <path fill="#fff1ce" d="M390 77h36l24 112h-84z"/>
+            <path fill="#102033" d="M388 89h41l4 20h-50zm-9 40h58l4 20h-66zm-9 40h75l5 20h-84zM380 66h56v11h-56zm8-15 20-14 20 14v15h-40z"/>
+            <path fill="#ffce71" d="M394 52h28v14h-28z"/>
+            <path fill="#152139" d="M401 116h10v10h-10zm0 38h10v11h-10z"/>
+            <path stroke="#0c1825" stroke-width="3" d="M408 27v14m-27 15v13m55-13v13m-55-11h54"/>
+            <circle cx="406" cy="59" r="54" fill="url(#shine)" class="flash"/>
+          </g>
+          <g id="flotilla">
+            <use href="#ocean"/><use href="#ship" transform="translate(145 39) scale(1.29)" class="drift"/>
+            <path fill="#172d43" d="M299 19h75q9-18 43-10 34-20 95 2l28 7v31H356l20-9h-68l31-10Z"/>
+            <path fill="#f1e7d9" d="M445 48h-17l-15 31h13l-9 27 29-39h-15z"/>
+          </g>
+          <g id="lights" fill="none" stroke="#ffce84" stroke-width="12" stroke-dasharray="7 12">
+            <path d="M0 0h87M0 22h87"/>
+          </g>
+          <g id="roof">
+            <path fill="#263043" d="M0 63 38 5l44 58v101H0z"/><path fill="#0d2036" d="M-9 63 39 0l54 63h-9L39 15 1 63Z"/>
+            <path fill="#e6b17a" d="M33 39h11v16H33Z"/>
+          </g>
+          <g id="hotel">
+            <use href="#town"/>
+            <path fill="#151e35" d="M111 189v-74h46V92h51v24h72v-16h68v16h62v73Z"/>
+            <use href="#roof" transform="translate(225 36)"/>
+            <use href="#roof" transform="translate(120 66) scale(.78)"/>
+            <use href="#roof" transform="translate(329 62) scale(.81)"/>
+            <use href="#lights" transform="translate(135,129) scale(.9)"/>
+            <use href="#lights" transform="translate(331,130) scale(.9)"/>
+            <path fill="#ffdb95" d="M251 181v-53q13-22 26 0v53z"/>
+            <path fill="#976458" d="M219 223l30-48h31l34 48Z"/>
+            <path fill="none" stroke="#fbc38b" stroke-width="4" d="M243 184h44m-50 11h57m-65 11h73"/>
+          </g>
+          <g id="cottage">
+            <use href="#town"/>
+            <path d="M111 123h257v73H111z" fill="#713e37"/>
+            <path d="m95 124 55-59h204l48 59z" fill="#102337"/>
+            <path fill="#221e2a" d="M159 79V42h24v37zm60 66h34v51h-34z"/>
+            <use href="#lights" transform="translate(130 146) scale(.8)"/><use href="#lights" transform="translate(273 146) scale(.8)"/>
+            <path d="m224 207 13-4m-2 16 17-5m15 16 15-5" stroke="#ffd692" stroke-width="7"/>
+          </g>
+          <g id="dome">
+            <use href="#town"/>
+            <path fill="#1a273d" d="M63 195v-78h99v-12h45q7-53 53-53t53 53h45v12h99v78Z"/>
+            <path fill="#276361" d="M208 104q3-51 52-67 49 16 52 67Z"/>
+            <path stroke="#ffda91" stroke-width="5" d="M260 42V23m-55 80h110m-84 3v60m20-60v60m20-60v60m20-60v60"/>
+            <use href="#lights" x="106" y="138"/><use href="#lights" x="333" y="138"/>
+          </g>
+          <g id="tracks">
+            <use href="#town"/>
+            <path d="M0 184h540v88H0z" fill="#263243"/>
+            <path stroke="#4c6273" stroke-width="6" d="M231 187h76m-98 8h121m-144 10h165m-192 14h218M126 238h286"/>
+            <path stroke="#132031" stroke-width="4" d="M270 174 109 272m161-98 156 98"/>
+            <circle cx="275" cy="159" r="88" fill="url(#shine)" class="flash"/><circle cx="275" cy="159" r="7" fill="white"/>
+          </g>
+          <g id="bastion">
+            <use href="#town"/>
+            <path fill="#3f4652" d="M152 102h165l56 35v57H152z"/><path fill="#182439" d="M262 143h120l-54-51H151l-43 51h70l41-37z"/>
+            <path fill="#6c6666" d="M151 143l68-54 60 54v51H151z"/>
+            <path fill="#162032" d="M198 194v-42q13-19 26 0v42z"/>
+            <g stroke="#ffe193" stroke-width="9"><path d="M205 120h9m79 37h10m20 0h10"/></g>
+          </g>
+          <g id="citadel">
+            <use href="#town"/><path fill="#33415b" d="M0 184l160-63 50 3v-19h115v21l53-4 162 60v58H0Z"/>
+            <path fill="#162634" d="M0 197l160-41 50 1 18-14h81l22 16 41-5 168 43v42H0Z"/>
+            <path stroke="#141c2b" stroke-width="5" d="M255 105V35"/><path fill="#c84a3f" d="M256 36h52l-14 12 12 13h-50Z"/>
+            <path fill="#d49962" d="M249 191v-25q20-30 40 0v25z"/><circle cx="269" cy="169" r="40" fill="url(#shine)"/>
+          </g>
+          <g id="tower">
+            <use href="#town"/>
+            <path fill="#122237" d="M42 222l63-42 73-22h195l167 40v75H0v-21Z"/>
+            <path fill="#785650" d="M165 170V97h95V44h18v11h14V44h18v11h14V44h17v126Z"/>
+            <path stroke="#302b38" stroke-width="5" d="M165 97h93m0-36h83m-81-1v112"/>
+            <use href="#lights" transform="translate(176 121) scale(.8)"/>
+            <path fill="#ffe8ad" d="M287 91h14v22h-14zm23 0h14v22h-14z"/>
+            <path stroke="#eaf5ef" stroke-opacity=".38" stroke-width="11" stroke-linecap="round" d="M46 145h150m58-10h218m-362 38h358"/>
+          </g>
+          <g id="falls">
+            <path fill="#1c344d" d="M0 92l35 3 25-10 54 16 36-13 56 18 65-10 32 10 64-15 29 15 58-24 86 6v184H0Z"/>
+            <path fill="#94cadb" d="M149 95l36 9 39 1 56-6 28 9 18 122H126Zm240 7 10 6 7 106h-9z"/>
+            <path fill="none" stroke="#e7f7fa" stroke-width="7" opacity=".6" d="M171 110l-21 118m51-100-16 91m70-113 15 116m20-85 9 89"/>
+            <path fill="#73a5ba" d="M0 221q70 4 107-9 18-21 50-11 27-23 67-5 46-27 81 5 47-13 67 7l81 13h87v51H0Z"/>
+          </g>
+          <g id="theatre">
+            <use href="#town"/>
+            <path fill="#954c3e" d="M131 196V92h65V67h27q35-52 74 0h29v25h68v104Z"/>
+            <path fill="#221e32" d="M128 102h272V91H128zm26 34h216v57H154Z"/>
+            <path fill="#f7c572" d="M225 73h74V85h-74zm-3 66h82v54h-82Z"/>
+            <path fill="#8f303f" d="M229 136v56l23-56zm69 0v56l-23-56Z"/>
+            <path stroke="#ffe7a0" stroke-width="6" stroke-dasharray="5 8" d="M151 115h220"/>
+          </g>
+        </defs>
+        <rect width="540" height="272" fill="url(#twilight)"/>
+        <circle cx="121" cy="61" r="82" fill="url(#shine)" opacity=".47"/>
+        <circle cx="121" cy="61" r="33" fill="#ffe8ac"/>
+        <use href="#star" x="44" y="29"/><use href="#star" x="264" y="52"/><use href="#star" x="343" y="21"/>
+        <use href="#star" x="471" y="51"/><use href="#star" x="179" y="21"/><use href="#star" x="221" y="82"/>
+        <path fill="#8298b2" opacity=".44" d="M0 73h28q25-25 66 0h51v5H0zM224 35h38q16-12 38 0h31v5H220z"/>
+        <use id="backdrop" href="#beacon"/>
+        <path d="M0 220q49-12 86 7l50 7 73 21 90-9 57-21 85-4 55-21 44 14v58H0Z" fill="#0a1726"/>
+        <g color="#0b1828"><use href="#grove" transform="translate(-44 112) scale(.42 1.1)"/><use href="#grove" transform="translate(493 116) scale(.55 1.25)"/></g>
+        <g transform="translate(52 141)">
+          <circle id="lamp-halo" cx="0" cy="58" r="79" fill="url(#shine)"/>
+          <path fill="none" stroke="#121c2b" stroke-width="5" d="M-16 37V16a16 16 0 1 1 32 0v21"/>
+          <path fill="#101726" stroke="#f7bf76" stroke-width="1.5" d="M-22 43l11-19h22l11 19h-4v43l6 11h-48l6-11V43Z"/>
+          <path fill="#ffb343" d="M-14 46h28v38h-28z"/>
+          <path fill="#fffde0" d="M-1 77q-13-7 1-26 13 19 0 26"/>
+          <path stroke="#40222c" stroke-width="2" d="m-15 45 31 40m0-40-31 40"/>
+        </g>
+      </svg>
+      <div id="legend-strip">
+        <strong id="file-name"></strong>
+        <p id="rumour"></p>
+      </div>
+    </div>
+    <div id="desk">
+      <div id="file-tools">
+        <label><span class="sr-only">Choose a case</span><select id="file-picker"></select></label>
+        <span id="points"></span>
+      </div>
+      <div id="lamps" aria-hidden="true"></div>
+      <div id="mystery">
+        <h2 id="case-ask" tabindex="-1"></h2>
+        <div id="leads" role="group" aria-labelledby="case-ask"></div>
+        <p id="tip" hidden></p>
+        <div class="clue-row">
+          <button class="plain" id="hint" aria-controls="tip" aria-expanded="false">Light a clue</button>
+          <button class="plain" id="skip-case">Skip →</button>
+        </div>
+      </div>
+      <div id="proof" hidden>
+        <p id="verdict" role="status"></p>
+        <h2 id="fact" tabindex="-1"></h2>
+        <p id="distinction"></p>
+        <div id="footnotes">
+          <a id="archive"></a>
+          <a id="folklore"></a>
+          <a id="third" hidden></a>
+        </div>
+        <div class="clue-row">
+          <button id="next-file">Next case →</button>
+          <button id="retry" class="plain">Try again</button>
+        </div>
+      </div>
+      <p id="score-note"></p>
+    </div>
+    <div id="game-actions">
+      <a id="deep-story">Story &amp; map ↓</a>
+      <button id="copy-file" class="plain">Copy link</button>
+      <span id="share-message" role="status"></span>
+    </div>
+  </section>
   <p id="loading" role="status">Opening the atlas…</p>
-  <noscript><style>#loading{display:none}</style><p>The interactive map needs JavaScript. Browse the story and history links below.</p></noscript>
+  <noscript><style>#loading{display:none}</style><p>The detective game and map need JavaScript. Browse the story and history links below.</p></noscript>
   <div id="explorer" hidden>
-    <section aria-label="Find a story" id="browse">
+    <section aria-label="Find a story" id="browse" tabindex="-1">
       <form id="filters" role="search">
         <label>Find a story<input type="search" id="search" maxlength="100" placeholder="Town, province or tale" autocomplete="off"></label>
         <label>Theme<select id="theme"><option value="">All themes</option></select></label>
@@ -58,7 +257,8 @@
         <p id="answer" hidden></p>
       </section>
       <p class="print-credit">Haunt Atlas · By Jeffrey Dyer · Sources reviewed {{REVIEW_DATE}}</p>
-      <div class="bar links"><a id="permalink">Copy story link</a><button id="print">Print story</button><a href="#browse">Back to map ↑</a></div>
+      <div class="bar links"><a id="play-file" hidden>Play this case ↑</a>
+      <a id="permalink">Copy story link</a><button id="print">Print story</button><a href="#browse">Back to map ↑</a></div>
       <p id="copied" role="status"></p>
     </article>
     <section id="pair" aria-labelledby="pair-title">
@@ -152,11 +352,11 @@
     <p>The atlas pairs each retelling with dated evidence about the setting or the story’s circulation. A building record can date a room. A printed story can date a telling. Neither establishes a haunting. This is a curated selection, with some accounts of death and loss.</p>
     <p>Dots show approximate areas on a generalized <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/">Natural Earth</a> map. Labels are offset for clarity. This is a reading guide. Respect private property and site rules.</p>
     <details><summary>All stories and source links</summary>{{INDEX}}</details>
-    <p>Search and comparison stay in this tab. The story link includes only the selected story ID. Source links open the publisher’s site and some lead to large PDFs.</p>
+    <p>Search and comparison stay in this tab. Story links use public IDs. Detective links include the case and whether to show its answer. Your score and guesses stay in this tab. Source links open the publisher’s site and some lead to large PDFs.</p>
     <p>Keep exploring with <a href="https://coolcode.ca/unexplainedfiles/">Unexplained Files</a> and <a href="https://coolcode.ca/explainthelight/">Explain the Light</a>.</p>
   </section>
   <!-- common-use-links -->
 </main>
-<footer>By Jeffrey Dyer <a href="{{SOURCE_URL}}">Code &amp; guide ↗</a> {{ISSUE_LINK}}</footer>
+<footer><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#newfoundland">Newfoundland and Labrador guide</a><a href="#sources">Sources &amp; method</a> By Jeffrey Dyer <a href="{{SOURCE_URL}}">Code &amp; guide ↗</a> {{ISSUE_LINK}}</footer>
 </body>
 </html>

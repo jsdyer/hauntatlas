@@ -1,7 +1,7 @@
 {
   "id": "hauntatlas",
   "title": "Haunt Atlas",
-  "description": "Explore Canadian ghost stories on a map. Compare folklore with dated historical evidence and check the original sources.",
+  "description": "Play detective with Canadian ghost stories. Follow a phantom ship, check a hotel legend and find what the historical records can prove.",
   "category": "places",
   "tags": [
     "Canada",
@@ -13,7 +13,11 @@
     "Newfoundland and Labrador",
     "MUNFLA",
     "ghost ships",
-    "Signal Hill"
+    "Signal Hill",
+    "detective game",
+    "West Point Lighthouse",
+    "history quiz",
+    "phantom ships"
   ],
   "icon": "map",
   "url": "/hauntatlas/",

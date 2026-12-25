@@ -1,3 +1,5 @@
+import {detective} from './detective.mjs';
+import {caseLink,files} from './casebook.mjs';
 import {matches, step, paired, guideMatches} from './model.mjs';
 const $=id=>document.getElementById(id);
 const element=(tag,text)=>{
@@ -12,7 +14,8 @@ function mark(tag,attrs) {
 }
 function reference(link, [label,url]) {
   link.href=url;
-  link.textContent=label+' ↗︎';
+  link.textContent=label;
+  link.classList.add('outbound');
   return link;
 }
 const name=s=>s.code+' · '+s.place+' — '+s.title;
@@ -117,6 +120,8 @@ function atlas({stories,start}) {
     $('extra').hidden=!s.extra;
     if(s.extra) reference($('extra'),s.extra);
     $('permalink').href='#'+s.id;
+    $('play-file').hidden=!files.some(q=>q.id===s.id);
+    $('play-file').href=caseLink(s,false);
     $('copied').textContent='';
     $('question').textContent=s.question;
     $('answer').textContent=s.answer;
@@ -225,6 +230,7 @@ function atlas({stories,start}) {
   $('loading').hidden=true;
   $('explorer').hidden=false;
   fromLink();
+  detective(stories,fromLink,reference);
 }
 try {
   const response=await fetch('./atlas.json',{credentials:'omit',referrerPolicy:'no-referrer'});

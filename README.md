@@ -3,9 +3,14 @@
 [Explore Canada’s ghost stories](https://coolcode.ca/hauntatlas/) · [Compare two brides in white](https://coolcode.ca/hauntatlas/#banff/montmorency)
 
 <!-- coolcode:guide -->
-Follow three footsteps at Lower Fort Garry and use Parks Canada’s guide to check which building they lead to. Search Banff, check the hotel’s account of the bride, then compare it with La Dame blanche at Montmorency Falls. The two stories share an image. Their sources establish different things.
-Open the Newfoundland and Labrador guide and follow Karin Murray-Bergquist’s ghost ship map. Choose Communities or search Fogo to find Memorial’s regional inventories. Compare Signal Hill’s March 1944 setting with its April 1950 publication.
+Play detective at West Point Lighthouse. Follow the flaming sails and decide what happened in 1875. Open the lighthouse history, then compare the tale with the phantom ship of Chaleur Bay. In the Newfoundland and Labrador guide, look for the gap between the year a soldier meets a ghost and the year his story appeared in print.
 <!-- /coolcode:guide -->
+
+## Play detective
+
+[Open the first case](https://coolcode.ca/hauntatlas/#case=west-point&view=play). Pick one of three details, light the lantern for a clue or skip to the next case. Try the cases in sequence or jump to a place. Each answer links to the source of the story and the historical record. Use Story & map to read the longer account and compare places.
+
+Copy link sends the exact question or [answer](https://coolcode.ca/hauntatlas/#case=west-point&view=answer) you’re looking at. Only your first guess on each case counts. Opening an answer from a link adds no points. Finish all eleven to see the final score. Play again or reload to clear your guesses, which stay in memory on this page.
 
 ## Reading a story
 
@@ -35,6 +40,8 @@ The guide points to the publishers’ pages. It contains no catalogue export, ma
 Search and comparisons run in the browser. Story and guide links share only public IDs and section names. Typed queries stay out of the address. The app saves no search history or location and never requests device coordinates. The standard CoolCode navigation and aggregate counter load on the public site. The browser contacts a source site only when following a link. Several documents are large PDFs. Copying uses the clipboard on request, with a text fallback.
 
 ## Expand or customize
+
+To add a case, give a question in [web/casebook.mjs](web/casebook.mjs) the same ID as a reviewed story. Name a scene in the inline SVG in [web/index.html](web/index.html). Give three choices, the zero-based correct index, a clue and an explanation of what the sources establish. Keep source links in the atlas so both views use the same records. Test both link types and a full round.
 
 To add a guide entry, edit `#nl-list` in [web/index.html](web/index.html). Add an article with the relevant `data-topic`, a short original research question and public HTTPS links. Match each new topic with a button in `#nl-choices`. Check every destination and adjust the guide review date, browser expectations and approved domains in the tests when the reviewed set changes. The filters and counts use the published articles. Preserve the `newfoundland` fragment for the guide.
 
